@@ -66,6 +66,15 @@ import {
   sessionCodec as mastraSessionCodec,
 } from "@paperclipai/adapter-mastra/server";
 import { agentConfigurationDoc as mastraAgentConfigurationDoc } from "@paperclipai/adapter-mastra";
+import {
+  execute as mastraGatewayExecute,
+  testEnvironment as mastraGatewayTestEnvironment,
+  sessionCodec as mastraGatewaySessionCodec,
+} from "@paperclipai/adapter-mastra-gateway/server";
+import {
+  agentConfigurationDoc as mastraGatewayAgentConfigurationDoc,
+  models as mastraGatewayModels,
+} from "@paperclipai/adapter-mastra-gateway";
 import { processAdapter } from "./process/index.js";
 import { httpAdapter } from "./http/index.js";
 
@@ -162,6 +171,16 @@ const mastraAdapter: ServerAdapterModule = {
   agentConfigurationDoc: mastraAgentConfigurationDoc,
 };
 
+const mastraGatewayAdapter: ServerAdapterModule = {
+  type: "mastra_gateway",
+  execute: mastraGatewayExecute,
+  testEnvironment: mastraGatewayTestEnvironment,
+  sessionCodec: mastraGatewaySessionCodec,
+  models: mastraGatewayModels,
+  supportsLocalAgentJwt: false,
+  agentConfigurationDoc: mastraGatewayAgentConfigurationDoc,
+};
+
 const adaptersByType = new Map<string, ServerAdapterModule>(
   [
     claudeLocalAdapter,
@@ -172,6 +191,7 @@ const adaptersByType = new Map<string, ServerAdapterModule>(
     geminiLocalAdapter,
     openclawGatewayAdapter,
     mastraAdapter,
+    mastraGatewayAdapter,
     hermesLocalAdapter,
     processAdapter,
     httpAdapter,

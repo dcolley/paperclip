@@ -9,6 +9,7 @@ import { openClawGatewayUIAdapter } from "./openclaw-gateway";
 import { processUIAdapter } from "./process";
 import { httpUIAdapter } from "./http";
 import { mastraUIAdapter } from "./mastra";
+import { mastraGatewayUIAdapter } from "./mastra-gateway";
 
 const adaptersByType = new Map<string, UIAdapterModule>(
   [
@@ -20,6 +21,7 @@ const adaptersByType = new Map<string, UIAdapterModule>(
     cursorLocalUIAdapter,
     openClawGatewayUIAdapter,
     mastraUIAdapter,
+    mastraGatewayUIAdapter,
     processUIAdapter,
     httpUIAdapter,
   ].map((a) => [a.type, a]),
