@@ -1,0 +1,17 @@
+{
+  "name": "@paperclipai/adapter-mastra",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": { "import": "./src/index.ts", "types": "./src/index.ts" },
+    "./server": { "import": "./src/server/index.ts", "types": "./src/server/index.ts" },
+    "./ui": { "import": "./src/ui/index.ts", "types": "./src/ui/index.ts" }
+  },
+  "dependencies": {
+    "@mastra/client-js": "^0.12.0",
+    "@paperclipai/adapter-utils": "workspace:*"
+  },
+  "peerDependencies": {
+    "@paperclipai/shared": "workspace:*"
+  }
+}

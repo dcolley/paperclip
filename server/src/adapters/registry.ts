@@ -60,6 +60,12 @@ import {
   agentConfigurationDoc as hermesAgentConfigurationDoc,
   models as hermesModels,
 } from "hermes-paperclip-adapter";
+import {
+  execute as mastraExecute,
+  testEnvironment as mastraTestEnvironment,
+  sessionCodec as mastraSessionCodec,
+} from "@paperclipai/adapter-mastra/server";
+import { agentConfigurationDoc as mastraAgentConfigurationDoc } from "@paperclipai/adapter-mastra";
 import { processAdapter } from "./process/index.js";
 import { httpAdapter } from "./http/index.js";
 
@@ -146,6 +152,16 @@ const hermesLocalAdapter: ServerAdapterModule = {
   agentConfigurationDoc: hermesAgentConfigurationDoc,
 };
 
+const mastraAdapter: ServerAdapterModule = {
+  type: "mastra",
+  execute: mastraExecute,
+  testEnvironment: mastraTestEnvironment,
+  sessionCodec: mastraSessionCodec,
+  models: [],
+  supportsLocalAgentJwt: false,
+  agentConfigurationDoc: mastraAgentConfigurationDoc,
+};
+
 const adaptersByType = new Map<string, ServerAdapterModule>(
   [
     claudeLocalAdapter,
@@ -155,6 +171,7 @@ const adaptersByType = new Map<string, ServerAdapterModule>(
     cursorLocalAdapter,
     geminiLocalAdapter,
     openclawGatewayAdapter,
+    mastraAdapter,
     hermesLocalAdapter,
     processAdapter,
     httpAdapter,
